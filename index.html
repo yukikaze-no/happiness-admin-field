@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrator Field — Agent Team Operating View (Demo)</title>
+<style>
+:root{--bg:#070b14;--panel:#0d1526;--panel2:#111c33;--line:#1e2c4d;--text:#e6edf7;--muted:#8fa3c4;--accent:#38bdf8;--accent2:#818cf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,#16264d 0%,var(--bg) 55%);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100vh;padding:20px}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(120deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px}
+h1{font-size:clamp(20px,4vw,30px);letter-spacing:.04em}
+h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:.12em}
+.badge{background:#3b2f07;color:var(--warn);border:1px solid #92600a;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.live{display:flex;align-items:center;gap:8px;color:var(--ok);font-size:13px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.85}
+.card h2{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.state{font-size:11px;padding:3px 9px;border-radius:999px;background:#0b2a3f;color:var(--accent);border:1px solid #155e75}
+.state.check{background:#2a2107;color:var(--warn);border-color:#92600a}
+.state.done{background:#052e22;color:var(--ok);border-color:#065f46}
+.task{color:var(--muted);font-size:13px;margin:10px 0 12px;min-height:38px;line-height:1.55}
+.bar{height:8px;background:#0a1222;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .8s ease}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:16px;margin-bottom:12px;letter-spacing:.05em}
+#log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.9;height:300px;overflow:hidden;color:#b9c9e4}
+#log .t{color:#5b729c}#log .who{color:var(--accent);font-weight:700}#log .v{color:var(--warn);font-weight:700}#log .ok{color:var(--ok)}
+.meter{height:14px;background:#0a1222;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:95%;background:linear-gradient(90deg,var(--warn),var(--ok));transition:width 1.2s ease}
+.big{font-size:34px;font-weight:800}
+.small{color:var(--muted);font-size:13px;line-height:1.7}
+.proposal{border:1px solid #155e75;background:#0a1b2e;border-radius:14px;padding:14px;margin-top:14px}
+.proposal h3{font-size:15px;margin-bottom:6px}
+button{background:linear-gradient(120deg,#0284c7,#6366f1);color:#fff;border:0;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
+.entrance{flex:1;min-width:260px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:18px}
+.entrance h2{font-size:16px;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px}
+.flow span{background:var(--panel2);border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+.flow b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ADMINISTRATOR FIELD<span class="sub">AGENT TEAM OPERATING VIEW — 管理者専用フィールド</span></h1>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="badge">DEMO / サンプルデータのみ・実データなし</span>
+    <span class="live"><span class="dot"></span>TEAM RUNNING</span>
+  </div>
+</header>
+
+<div class="flow">
+  <span>各担当エージェントが行動</span><b>→</b><span>監視役がチェック</span><b>→</b>
+  <span>自己改善</span><b>→</b><span>マスターへ提案</span><b>→</b><span>OKで改善が進む</span>
+</div>
+
+<section class="grid" id="agents"></section>
+
+<div class="cols">
+  <div class="panel">
+    <h2>稼働ログ（シミュレーション）</h2>
+    <div id="log"></div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>監視役 — 再現度検証</h2>
+      <div class="big"><span id="fidelity">95</span>%</div>
+      <div class="meter"><i id="fidelityBar"></i></div>
+      <p class="small">Space→Space移植は受け側AIの読み替えで90〜95%止まり。<br>
+      正本をGitHubに置き、写しをそのまま取る方式で100%を目指す。差分は監視役が機械チェックして報告する。</p>
+      <div class="proposal">
+        <h3>提案 #001：正本主義への移行</h3>
+        <p class="small">食事レポート／トレーニングメニューの正本を <code>canonical/</code> に置き、各人のMuseが定期的に拾い上げて反映する。</p>
+        <button id="okBtn">マスター OK — 改善を進める</button>
+        <p class="small" id="okMsg" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="entrance">
+    <h2>管理者フィールド（この画面）</h2>
+    <p class="small">Sasakiと先輩が、稼働状態・提案・改善レポートを確認する場所。</p>
+  </div>
+  <div class="entrance">
+    <h2>ユーザーフィールド</h2>
+    <p class="small">利用者向けの入口。準備中。</p>
+    <button class="ghost" disabled>準備中（Coming soon）</button>
+  </div>
+</footer>
+<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。この画面は稼働イメージのデモです。</p>
+</div>
+
+<script>
+const AGENTS=[
+ {name:"食事エージェント",tasks:["食事レポートを集計中","栄養バランスを判定中","改善案を作成中"]},
+ {name:"健康エージェント",tasks:["睡眠データを照合中","回復度を評価中","今日の一手を提案中"]},
+ {name:"在庫エージェント",tasks:["在庫を自動更新中","買い物リストを生成中","期限をチェック中"]},
+ {name:"トレーニングエージェント",tasks:["メニューを調整中","漸進負荷を計算中","フォーム動画を選定中"]},
+ {name:"資産エージェント",tasks:["固定費リークを点検中","決算ダッシュボード更新中","提案を起案中"]},
+ {name:"日記エージェント",tasks:["今日の記録を整理中","要約を作成中","振り返りを生成中"]},
+];
+const grid=document.getElementById('agents');
+AGENTS.forEach((a,i)=>{
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML=`<h2>${a.name}<span class="state" id="st${i}">RUNNING</span></h2>
+  <p class="task" id="task${i}"></p><div class="bar"><i id="bar${i}"></i></div>
+  <div class="meta"><span>mission</span><span id="pct${i}">0%</span></div>`;
+  grid.appendChild(el);a.p=Math.random()*40;a.t=0;
+});
+const logEl=document.getElementById('log');
+function now(){const d=new Date();return d.toTimeString().slice(0,8)}
+function log(html){const div=document.createElement('div');div.innerHTML=`<span class="t">${now()}</span> ${html}`;logEl.prepend(div);while(logEl.children.length>14)logEl.lastChild.remove()}
+const LOGS=[
+ ()=>`<span class="who">${AGENTS[Math.floor(Math.random()*6)].name}</span> がタスクを完了、結果を報告`,
+ ()=>`<span class="v">監視役</span> が出力を検証中… 差分チェック`,
+ ()=>`<span class="v">監視役</span> <span class="ok">検証OK</span>（欠落なし）`,
+ ()=>`<span class="who">司令塔</span> が次のミッションを割り当て`,
+ ()=>`改善案を <b>reports/</b> に起票（サンプル）`,
+ ()=>`正本 <b>canonical/</b> の新版を各Museが拾い上げ`,
+ ()=>`<span class="who">自己改善</span> ループ：表示を1つ分かりやすく調整`,
+];
+log(`<span class="who">司令塔</span> エージェントチーム稼働開始（デモ）`);
+setInterval(()=>log(LOGS[Math.floor(Math.random()*LOGS.length)]()),2600);
+setInterval(()=>{
+  AGENTS.forEach((a,i)=>{
+    a.p+=Math.random()*14;
+    if(a.p>=100){a.p=0;a.t=(a.t+1)%a.tasks.length;
+      const st=document.getElementById('st'+i);st.textContent='CHECK';st.className='state check';
+      setTimeout(()=>{st.textContent='RUNNING';st.className='state'},1400);}
+    document.getElementById('bar'+i).style.width=a.p+'%';
+    document.getElementById('pct'+i).textContent=Math.floor(a.p)+'%';
+    document.getElementById('task'+i).textContent=a.tasks[a.t];
+  });
+},900);
+document.getElementById('okBtn').addEventListener('click',e=>{
+  e.target.disabled=true;e.target.textContent='承認済み — 改善実行中…';
+  document.getElementById('okMsg').textContent='マスターのOKを受け、正本を更新して全員のMuseへ配布します（デモ）。';
+  log(`<span class="ok">マスター OK</span> 提案 #001 を承認、改善が進行`);
+  let f=95;const iv=setInterval(()=>{f+=1;document.getElementById('fidelity').textContent=f;
+    document.getElementById('fidelityBar').style.width=f+'%';
+    if(f>=100){clearInterval(iv);log(`<span class="v">監視役</span> <span class="ok">再現度 100% を確認</span>`);
+      e.target.textContent='改善完了（デモ）';}},450);
+});
+</script>
+</body>
+</html>
