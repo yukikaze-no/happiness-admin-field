@@ -26,9 +26,10 @@ h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-t
 .link.hot{stroke:var(--accent);stroke-width:2.6;opacity:1;filter:drop-shadow(0 0 6px rgba(56,189,248,.8))}
 .pulse-dot{fill:#bae6fd;filter:drop-shadow(0 0 6px rgba(56,189,248,.95))}
 .agent{position:absolute;transform:translate(-50%,-50%);width:23%;text-align:center;z-index:2}
-.agent .face{width:64%;aspect-ratio:1/1;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,6vw,44px);
+.agent .face{overflow:hidden;width:64%;aspect-ratio:1/1;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,6vw,44px);
  background:radial-gradient(circle at 32% 28%,#22365e,#0d1526 72%);border:2px solid var(--c,#38bdf8);
  box-shadow:0 0 0 4px rgba(56,189,248,.08),0 0 22px -4px var(--c,#38bdf8);animation:bob 3.4s ease-in-out infinite}
+.agent .face img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .agent.center .face{width:78%;border-color:#e2e8f0;box-shadow:0 0 0 5px rgba(226,232,240,.10),0 0 40px -2px #bae6fd;background:radial-gradient(circle at 50% 42%,#1d3a6e,#0a1226 74%)}
 .agent.center .face svg{width:72%;height:72%;filter:drop-shadow(0 0 10px rgba(186,230,253,.95)) drop-shadow(0 0 22px rgba(129,140,248,.7));animation:spinGlow 9s ease-in-out infinite}
 @keyframes spinGlow{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(22.5deg) scale(1.07)}}
@@ -176,14 +177,14 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 const MASTER_SVG=`<svg viewBox="0 0 100 100" aria-label="マスター（抽象ダイヤ星）"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bae6fd"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><path d="M50 2 L59 34 L92 22 L66 44 L98 50 L66 56 L92 78 L59 66 L50 98 L41 66 L8 78 L34 56 L2 50 L34 44 L8 22 L41 34 Z" fill="url(#mg)"/><path d="M50 22 L57 43 L78 50 L57 57 L50 78 L43 57 L22 50 L43 43 Z" fill="#0d1526" opacity=".28"/><circle cx="50" cy="50" r="7" fill="#ffffff"/></svg>`;
 const CENTER={name:"マスター",face:MASTER_SVG,color:"#e2e8f0"};
 const AGENTS=[
- {name:"食事",face:"🐰",color:"#f472b6",tasks:["食事レポート集計中","在庫を自動更新中","栄養バランス判定中"]},
- {name:"健康",face:"🐑",color:"#34d399",tasks:["睡眠データを照合中","回復度を評価中","今日の一手を提案中"]},
- {name:"筋肉",face:"🐯",color:"#fb923c",tasks:["トレーニング調整中","漸進負荷を計算中","フォーム動画を選定中"]},
- {name:"資産",face:"🐭",color:"#38bdf8",tasks:["固定費リーク点検中","在庫・買い物リスト確認中","決算を更新中"]},
- {name:"環境",face:"🐍",color:"#4ade80",tasks:["室温・CO2を見守り中","住環境を点検中","異常がないか確認中"]},
- {name:"日記",face:"🐦",color:"#a78bfa",tasks:["今日の記録を整理中","要約を作成中","振り返りを生成中"]},
- {name:"検証・監視役",face:"🐶",color:"#facc15",tasks:["出力を検証中","差分チェック中","再現度を計測中"]},
- {name:"調査",face:"🐵",color:"#fbbf24",tasks:["最新情報を調査中","出典を確認中","レポートを起案中"]},
+ {name:"食事",face:'<img src="icons/meal.png" alt="食事担当 うさぎ">',color:"#f472b6",tasks:["食事レポート集計中","在庫を自動更新中","栄養バランス判定中"]},
+ {name:"健康",face:'<img src="icons/health.png" alt="健康担当 ひつじ">',color:"#34d399",tasks:["睡眠データを照合中","回復度を評価中","今日の一手を提案中"]},
+ {name:"筋肉",face:'<img src="icons/muscle.png" alt="筋肉担当 とら">',color:"#fb923c",tasks:["トレーニング調整中","漸進負荷を計算中","フォーム動画を選定中"]},
+ {name:"資産",face:'<img src="icons/assets.png" alt="資産担当 ねずみ">',color:"#38bdf8",tasks:["固定費リーク点検中","在庫・買い物リスト確認中","決算を更新中"]},
+ {name:"環境",face:'<img src="icons/environment.png" alt="環境担当 へび">',color:"#4ade80",tasks:["室温・CO2を見守り中","住環境を点検中","異常がないか確認中"]},
+ {name:"日記",face:'<img src="icons/diary.png" alt="日記担当 とり">',color:"#a78bfa",tasks:["今日の記録を整理中","要約を作成中","振り返りを生成中"]},
+ {name:"検証・監視役",face:'<img src="icons/verify.png" alt="検証担当 いぬ">',color:"#facc15",tasks:["出力を検証中","差分チェック中","再現度を計測中"]},
+ {name:"調査",face:'<img src="icons/research.png" alt="調査担当 さる">',color:"#fbbf24",tasks:["最新情報を調査中","出典を確認中","レポートを起案中"]},
 ];
 const stage=document.getElementById('stage'),svg=document.getElementById('wires');
 const N=AGENTS.length,R=38,C=50;
