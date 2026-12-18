@@ -29,7 +29,9 @@ h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-t
 .agent .face{width:64%;aspect-ratio:1/1;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,6vw,44px);
  background:radial-gradient(circle at 32% 28%,#22365e,#0d1526 72%);border:2px solid var(--c,#38bdf8);
  box-shadow:0 0 0 4px rgba(56,189,248,.08),0 0 22px -4px var(--c,#38bdf8);animation:bob 3.4s ease-in-out infinite}
-.agent.center .face{width:78%;font-size:clamp(34px,8vw,58px);border-color:#e2e8f0;box-shadow:0 0 0 5px rgba(226,232,240,.10),0 0 34px -4px #e2e8f0}
+.agent.center .face{width:78%;border-color:#e2e8f0;box-shadow:0 0 0 5px rgba(226,232,240,.10),0 0 40px -2px #bae6fd;background:radial-gradient(circle at 50% 42%,#1d3a6e,#0a1226 74%)}
+.agent.center .face svg{width:72%;height:72%;filter:drop-shadow(0 0 10px rgba(186,230,253,.95)) drop-shadow(0 0 22px rgba(129,140,248,.7));animation:spinGlow 9s ease-in-out infinite}
+@keyframes spinGlow{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(22.5deg) scale(1.07)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .agent .nm{margin-top:6px;font-size:clamp(11px,2.6vw,14px);font-weight:700;text-shadow:0 1px 6px #000}
 .agent .st{font-size:10px;color:var(--accent);letter-spacing:.08em}
@@ -93,7 +95,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
   <span>自己改善</span><b>→</b><span>マスターへ提案</span><b>→</b><span>OKで改善が進む</span>
 </div>
 
-<!-- 円形配置：中央に司令塔シロ、周囲に各担当＋監視役。線の上を光が流れて会話が見える -->
+<!-- 円形配置：中央にマスター（抽象ダイヤ星）、周囲に十二支担当8人。線の上を光が流れて会話が見える -->
 <section class="stage" id="stage" aria-label="エージェントチーム稼働ビュー（デモ）">
   <svg id="wires" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
 </section>
@@ -171,15 +173,17 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 </div>
 
 <script>
-const CENTER={name:"シロ（司令塔）",face:"🦊",color:"#e2e8f0"};
+const MASTER_SVG=`<svg viewBox="0 0 100 100" aria-label="マスター（抽象ダイヤ星）"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bae6fd"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><path d="M50 2 L59 34 L92 22 L66 44 L98 50 L66 56 L92 78 L59 66 L50 98 L41 66 L8 78 L34 56 L2 50 L34 44 L8 22 L41 34 Z" fill="url(#mg)"/><path d="M50 22 L57 43 L78 50 L57 57 L50 78 L43 57 L22 50 L43 43 Z" fill="#0d1526" opacity=".28"/><circle cx="50" cy="50" r="7" fill="#ffffff"/></svg>`;
+const CENTER={name:"マスター",face:MASTER_SVG,color:"#e2e8f0"};
 const AGENTS=[
- {name:"食事",face:"🐰",color:"#f472b6",tasks:["食事レポート集計中","栄養バランス判定中","改善案を作成中"]},
- {name:"健康",face:"🐢",color:"#34d399",tasks:["睡眠データを照合中","回復度を評価中","今日の一手を提案中"]},
- {name:"在庫",face:"🐿️",color:"#fbbf24",tasks:["在庫を自動更新中","買い物リスト生成中","期限をチェック中"]},
- {name:"トレーニング",face:"🐯",color:"#fb923c",tasks:["メニューを調整中","漸進負荷を計算中","フォーム動画を選定中"]},
- {name:"資産",face:"🐉",color:"#38bdf8",tasks:["固定費リーク点検中","決算を更新中","提案を起案中"]},
- {name:"日記",face:"🐱",color:"#a78bfa",tasks:["今日の記録を整理中","要約を作成中","振り返りを生成中"]},
- {name:"監視役",face:"🦉",color:"#facc15",tasks:["出力を検証中","差分チェック中","再現度を計測中"]},
+ {name:"食事",face:"🐰",color:"#f472b6",tasks:["食事レポート集計中","在庫を自動更新中","栄養バランス判定中"]},
+ {name:"健康",face:"🐑",color:"#34d399",tasks:["睡眠データを照合中","回復度を評価中","今日の一手を提案中"]},
+ {name:"筋肉",face:"🐯",color:"#fb923c",tasks:["トレーニング調整中","漸進負荷を計算中","フォーム動画を選定中"]},
+ {name:"資産",face:"🐭",color:"#38bdf8",tasks:["固定費リーク点検中","在庫・買い物リスト確認中","決算を更新中"]},
+ {name:"環境",face:"🐍",color:"#4ade80",tasks:["室温・CO2を見守り中","住環境を点検中","異常がないか確認中"]},
+ {name:"日記",face:"🐦",color:"#a78bfa",tasks:["今日の記録を整理中","要約を作成中","振り返りを生成中"]},
+ {name:"検証・監視役",face:"🐶",color:"#facc15",tasks:["出力を検証中","差分チェック中","再現度を計測中"]},
+ {name:"調査",face:"🐵",color:"#fbbf24",tasks:["最新情報を調査中","出典を確認中","レポートを起案中"]},
 ];
 const stage=document.getElementById('stage'),svg=document.getElementById('wires');
 const N=AGENTS.length,R=38,C=50;
@@ -207,7 +211,7 @@ function makeAgent(a,isCenter){
  const el=document.createElement('div');el.className='agent'+(isCenter?' center':'');
  el.style.left=(isCenter?C:a.x)+'%';el.style.top=(isCenter?C:a.y)+'%';el.style.setProperty('--c',a.color);
  el.innerHTML=`<div class="speech"></div><div class="face">${a.face}</div>
-  <div class="nm">${a.name}</div>`+(isCenter?`<div class="st">COMMANDER</div>`:
+  <div class="nm">${a.name}</div>`+(isCenter?`<div class="st">FIELD MASTER</div>`:
   `<div class="st" id="st-${a.name}">RUNNING</div><div class="mini"><i id="bar-${a.name}"></i></div>
    <div class="task" id="task-${a.name}"></div>`);
  stage.appendChild(el);a.el=el;a.speech=el.querySelector('.speech');
@@ -215,12 +219,13 @@ function makeAgent(a,isCenter){
 makeAgent(CENTER,true);AGENTS.forEach(a=>makeAgent(a,false));
 function say(a,msg){a.speech.textContent=msg;a.speech.classList.add('show');
  clearTimeout(a._st);a._st=setTimeout(()=>a.speech.classList.remove('show'),1900);}
-// 会話シミュレーション：担当→司令塔、司令塔→担当、隣同士、監視役チェック
+// 会話シミュレーション：担当→マスター、マスター→担当、隣同士、監視役チェック
+const WORKERS=[0,1,2,3,4,5,7];const pick=()=>AGENTS[WORKERS[Math.floor(Math.random()*WORKERS.length)]];
 const TALKS=[
- ()=>{const a=AGENTS[Math.floor(Math.random()*6)];pulse(a.linkC,true);say(a,"報告します");log(`<span class="who">${a.name}</span> → 司令塔へ報告`);},
- ()=>{const a=AGENTS[Math.floor(Math.random()*6)];pulse(a.linkC,false);say(CENTER,"次のミッション");log(`<span class="who">司令塔</span> → ${a.name}へ指示`);},
- ()=>{const a=AGENTS[Math.floor(Math.random()*6)];pulse(a.linkN,false);say(a,"連携お願い");log(`<span class="who">${a.name}</span> が隣の担当と連携`);},
- ()=>{const v=AGENTS[6],a=AGENTS[Math.floor(Math.random()*6)];pulse(v.linkC,true);setTimeout(()=>pulse(a.linkC,false),500);
+ ()=>{const a=pick();pulse(a.linkC,true);say(a,"報告します");log(`<span class="who">${a.name}</span> → マスターへ報告`);},
+ ()=>{const a=pick();pulse(a.linkC,false);say(CENTER,"次のミッション");log(`<span class="who">マスター</span> → ${a.name}へ指示`);},
+ ()=>{const a=pick();pulse(a.linkN,false);say(a,"連携お願い");log(`<span class="who">${a.name}</span> が隣の担当と連携`);},
+ ()=>{const v=AGENTS[6],a=pick();pulse(v.linkC,true);setTimeout(()=>pulse(a.linkC,false),500);
      say(v,"検証OK");log(`<span class="v">監視役</span> <span class="ok">検証OK</span>（${a.name}の出力・欠落なし）`);},
  ()=>log(`改善案を <b>reports/</b> に起票（サンプル）`),
  ()=>log(`正本 <b>canonical/</b> の新版を各Museが拾い上げ`),
@@ -230,7 +235,7 @@ const logEl=document.getElementById('log');
 function now(){return new Date().toTimeString().slice(0,8)}
 function log(html){const d=document.createElement('div');d.innerHTML=`<span class="t">${now()}</span> ${html}`;
  logEl.prepend(d);while(logEl.children.length>14)logEl.lastChild.remove();}
-log(`<span class="who">司令塔</span> エージェントチーム稼働開始（デモ）`);
+log(`<span class="who">マスター</span> エージェントチーム稼働開始（デモ）`);
 setInterval(()=>TALKS[Math.floor(Math.random()*TALKS.length)](),2400);
 setInterval(()=>{AGENTS.forEach(a=>{a.p+=Math.random()*14;
  if(a.p>=100){a.p=0;a.t=(a.t+1)%a.tasks.length;const st=document.getElementById('st-'+a.name);
