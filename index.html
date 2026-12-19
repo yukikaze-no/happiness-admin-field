@@ -18,9 +18,7 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 h1{font-size:clamp(20px,4vw,30px);letter-spacing:.04em}
 h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:.12em}
 .badge{background:#3b2f07;color:var(--warn);border:1px solid #92600a;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
-.live{display:flex;align-items:center;gap:8px;color:var(--ok);font-size:13px;font-weight:700}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:700}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px}
 .flow span{background:var(--panel2);border:1px solid var(--line);padding:8px 13px;border-radius:999px}
 .flow b{color:var(--accent)}
@@ -41,9 +39,6 @@ h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-t
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .agent .nm{margin-top:6px;font-size:clamp(11px,2.6vw,14px);font-weight:700;text-shadow:0 1px 6px #000}
 .agent .st{font-size:10px;color:var(--accent);letter-spacing:.08em}
-.agent .st.check{color:var(--warn)}
-.agent .mini{height:5px;background:#0a1222;border:1px solid #1e2c4d;border-radius:99px;overflow:hidden;margin:5px auto 0;width:78%}
-.agent .mini i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .8s ease}
 .agent .task{font-size:clamp(9px,2.2vw,11px);color:var(--muted);margin-top:4px;line-height:1.35;min-height:2.2em}
 .speech{position:absolute;left:50%;bottom:104%;transform:translateX(-50%) translateY(4px);background:#e6edf7;color:#0d1526;font-size:11px;font-weight:700;
  padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:.35s;pointer-events:none;z-index:3}
@@ -109,7 +104,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
   <h1>ADMINISTRATOR FIELD<span class="sub">AGENT TEAM OPERATING VIEW — 管理者専用フィールド</span></h1>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <span class="badge">DEMO / サンプルデータのみ・実データなし</span>
-    <span class="live"><span class="dot"></span>TEAM RUNNING</span>
+    <span class="live">稼働リズムは下記の実態表示どおり</span>
   </div>
 </header>
 
@@ -123,6 +118,12 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
   <svg id="wires" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
 </section>
 
+<!-- 稼働ログ（理想形シミュレーション）：八角形のすぐ下 -->
+<section class="panel" style="margin-top:18px">
+  <h2>稼働ログ（理想形シミュレーション）</h2>
+  <p class="small" style="margin-bottom:10px"><b>注意：</b>下のチャットログ風表示は理想形のシミュレーションで、現実の稼働ログではありません。実際には全員が常時会話しているわけではなく、各担当は下記「現在の稼働リズム」の決まったタイミングでのみ動き、報告は司令塔シロ経由です。実ログとの連携は将来課題です。</p>
+  <div id="log"></div>
+</section>
 
 <!-- 現在の稼働リズム（実態） -->
 <section class="panel rhythm">
@@ -202,10 +203,6 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 </section>
 
 <div class="cols">
-  <div class="panel">
-    <h2>稼働ログ（シミュレーション）</h2>
-    <div id="log"></div>
-  </div>
   <div>
     <div class="panel">
       <h2>監視役 — 再現度検証</h2>
@@ -256,7 +253,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
     <button class="ghost" disabled>準備中（Coming soon）</button>
   </div>
 </footer>
-<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。円形配置と稼働ログは稼働イメージのデモ（シミュレーション）で、「現在の稼働リズム」とメンバー定義は実際の運用どおりです。</p>
+<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。円形配置と稼働ログは理想形のシミュレーションで現実のログではなく、実ログ連携は将来課題です。「現在の稼働リズム」とメンバー定義は実際の運用どおりです。</p>
 </div>
 
 <script>
@@ -272,6 +269,7 @@ const AGENTS=[
  {name:"検証・監視役",face:'<img src="icons/verify.png" alt="検証担当 いぬ">',color:"#facc15",tasks:["出力を検証中","差分チェック中","再現度を計測中"]},
  {name:"調査",face:'<img src="icons/research.png" alt="調査担当 さる">',color:"#fbbf24",tasks:["最新情報を調査中","出典を確認中","レポートを起案中"]},
 ];
+const RHYTHM={"食事":["毎日","食事ごと＋夜集計"],"健康":["毎日","朝の睡眠判定"],"筋肉":["トレーニング日","週3回程度"],"資産":["週次・月次","月次決算中心"],"環境":["節目","記録継続・報告は連携時"],"日記":["毎日・夜","23時台まとめ"],"検証・監視役":["節目","提案前／失敗2回／完了前"],"調査":["週次","夕方ダイジェスト"]};
 const stage=document.getElementById('stage'),svg=document.getElementById('wires');
 const N=AGENTS.length,R=38,C=50;
 AGENTS.forEach((a,i)=>{const th=-Math.PI/2+i*2*Math.PI/N;a.x=C+R*Math.cos(th);a.y=C+R*Math.sin(th);a.p=Math.random()*40;a.t=0;});
@@ -299,8 +297,8 @@ function makeAgent(a,isCenter){
  el.style.left=(isCenter?C:a.x)+'%';el.style.top=(isCenter?C:a.y)+'%';el.style.setProperty('--c',a.color);
  el.innerHTML=`<div class="speech"></div><div class="face">${a.face}</div>
   <div class="nm">${a.name}</div>`+(isCenter?`<div class="st">FIELD MASTER</div>`:
-  `<div class="st" id="st-${a.name}">RUNNING</div><div class="mini"><i id="bar-${a.name}"></i></div>
-   <div class="task" id="task-${a.name}"></div>`);
+  `<div class="st">${(RHYTHM[a.name]||[])[0]||""}</div>
+   <div class="task">${(RHYTHM[a.name]||[])[1]||""}</div>`);
  stage.appendChild(el);a.el=el;a.speech=el.querySelector('.speech');
 }
 makeAgent(CENTER,true);AGENTS.forEach(a=>makeAgent(a,false));
@@ -324,12 +322,7 @@ function log(html){const d=document.createElement('div');d.innerHTML=`<span clas
  logEl.prepend(d);while(logEl.children.length>14)logEl.lastChild.remove();}
 log(`<span class="who">マスター</span> エージェントチーム稼働開始（デモ）`);
 setInterval(()=>TALKS[Math.floor(Math.random()*TALKS.length)](),2400);
-setInterval(()=>{AGENTS.forEach(a=>{a.p+=Math.random()*14;
- if(a.p>=100){a.p=0;a.t=(a.t+1)%a.tasks.length;const st=document.getElementById('st-'+a.name);
-  st.textContent='CHECK';st.classList.add('check');
-  setTimeout(()=>{st.textContent='RUNNING';st.classList.remove('check')},1400);}
- document.getElementById('bar-'+a.name).style.width=a.p+'%';
- document.getElementById('task-'+a.name).textContent=a.tasks[a.t];});},900);
+// 稼働バーは実データではないため廃止（2026-12-19）。各担当の表示は実際の稼働リズムの静的表示。
 // 層分けトグル
 const bC=document.getElementById('btnClaude'),bG=document.getElementById('btnGh'),
  lC=document.getElementById('layerClaude'),lG=document.getElementById('layerGh');
