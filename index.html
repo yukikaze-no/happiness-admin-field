@@ -93,6 +93,14 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 .member .role{font-weight:700;font-size:14px}
 .member .desc{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:3px}
 .member .path{display:block;color:var(--accent);font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:5px;word-break:break-all}
+
+/* ===== 稼働リズム（実態） ===== */
+.rhythm{margin-top:18px}
+.rhythmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.rhythmcard{background:var(--panel2);border:1px solid var(--line);border-top:4px solid var(--c,#38bdf8);border-radius:12px;padding:14px}
+.rhythmcard h3{font-size:14px;margin-bottom:8px}
+.rhythmcard ul{list-style:none;font-size:13px;line-height:1.9;color:#c7d5ec}
+.rhythmcard li b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -113,6 +121,48 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 <!-- 円形配置：中央にマスター（抽象ダイヤ星）、周囲に十二支担当8人。線の上を光が流れて会話が見える -->
 <section class="stage" id="stage" aria-label="エージェントチーム稼働ビュー（デモ）">
   <svg id="wires" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+</section>
+
+
+<!-- 現在の稼働リズム（実態） -->
+<section class="panel rhythm">
+  <h2>現在の稼働リズム — 実態</h2>
+  <p class="small">全員が常時会話しているわけではない。各担当は決まったタイミングで動き、報告は司令塔シロが確認・取りまとめてから本人へ伝える（レポートライン）。下のリズムは演出ではなく、実際の運用どおり。</p>
+  <div class="rhythmgrid">
+    <div class="rhythmcard" style="--c:#f472b6">
+      <h3>毎日動く</h3>
+      <ul>
+        <li><b>司令塔 シロ</b> — 朝ニュース＋「今日の大事な3件」、本人との窓口は常時</li>
+        <li><b>食事 うさぎ</b> — 食事ごと＋夜の集計</li>
+        <li><b>健康 ひつじ</b> — 朝の睡眠判定</li>
+        <li><b>日記 とり</b> — 夜23時台のまとめ</li>
+      </ul>
+    </div>
+    <div class="rhythmcard" style="--c:#38bdf8">
+      <h3>週次で報告</h3>
+      <ul>
+        <li><b>週間レビュー</b> — 日曜18:00、全担当の赤信号・改善提案を取りまとめ</li>
+        <li><b>資産 ねずみ</b> — 月次決算が中心、週次で確認</li>
+        <li><b>調査 さる</b> — 随時収集、夕方ダイジェストで報告</li>
+      </ul>
+    </div>
+    <div class="rhythmcard" style="--c:#fb923c">
+      <h3>トレーニング日</h3>
+      <ul>
+        <li><b>筋肉 とら</b> — 週3回程度のトレーニング時に調整・記録</li>
+      </ul>
+    </div>
+    <div class="rhythmcard" style="--c:#facc15">
+      <h3>節目に動く</h3>
+      <ul>
+        <li><b>検証 いぬ</b> — 提案確定前／同じ失敗2回／完了報告前＋月1回の記憶点検</li>
+        <li><b>環境 へび</b> — 記録は継続、報告は睡眠連携時</li>
+      </ul>
+    </div>
+  </div>
+  <div class="reportline">
+    <p class="small"><b>レポートライン：</b>本人とのコミュニケーション窓口は司令塔シロのみ。他の8人は決まったタイミングで裏側で動き、シロが内容を確認・取りまとめてから本人へ伝える。8人が直接本人へ報告することはない。</p>
+  </div>
 </section>
 
 <!-- プライバシー層分け -->
@@ -206,7 +256,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
     <button class="ghost" disabled>準備中（Coming soon）</button>
   </div>
 </footer>
-<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。この画面は稼働イメージのデモです。</p>
+<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。円形配置と稼働ログは稼働イメージのデモ（シミュレーション）で、「現在の稼働リズム」とメンバー定義は実際の運用どおりです。</p>
 </div>
 
 <script>
