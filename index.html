@@ -84,6 +84,15 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--mut
 footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 .entrance{flex:1;min-width:260px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:18px}
 .entrance h2{font-size:16px;margin-bottom:6px}
+/* ===== メンバー定義 ===== */
+.members{margin-top:18px}
+.reportline{border:1px solid #155e75;background:#0a1b2e;border-radius:14px;padding:14px;margin:12px 0}
+.membergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+.member{display:block;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--c,#38bdf8);border-radius:12px;padding:12px 14px;color:var(--text);text-decoration:none;transition:.25s}
+.member:hover{border-color:var(--accent);transform:translateY(-2px)}
+.member .role{font-weight:700;font-size:14px}
+.member .desc{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:3px}
+.member .path{display:block;color:var(--accent);font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:5px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -163,6 +172,28 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
     </div>
   </div>
 </div>
+
+<!-- メンバー定義（正本） -->
+<section class="panel members">
+  <h2>メンバー定義（正本）— 中央＋干支8人</h2>
+  <p class="small">各担当の役割・考え方・個性・活動タイミングを記した定義の正本（canonical/）へのリンク。型は外（GitHub）に置き、個人の実データは手元（Muse層）に置く。</p>
+  <div class="reportline">
+    <p class="small"><b>レポートライン：</b>本人とのコミュニケーション窓口は司令塔シロのみ。他の8人は裏側で動き、シロが内容を確認・取りまとめてから本人へ伝える。8人が直接本人へ報告することはない。</p>
+  </div>
+  <div class="membergrid">
+    <a class="member" style="--c:#e2e8f0" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/commander-shiro.md" target="_blank" rel="noopener"><span class="role">司令塔 シロ（中央）</span><span class="desc">本人との唯一の窓口。振り分け・取りまとめ・今日の一手</span><span class="path">canonical/agents/commander-shiro.md</span></a>
+    <a class="member" style="--c:#facc15" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/dog-verifier.md" target="_blank" rel="noopener"><span class="role">検証・監視役 いぬ</span><span class="desc">提案の検証（反論モード）＋記憶の点検（記憶屋）</span><span class="path">canonical/agents/dog-verifier.md</span></a>
+    <a class="member" style="--c:#f472b6" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/rabbit-meals.md" target="_blank" rel="noopener"><span class="role">食事担当 うさぎ</span><span class="desc">写真記録・栄養スコアと減点台帳・在庫減算</span><span class="path">canonical/agents/rabbit-meals.md</span></a>
+    <a class="member" style="--c:#34d399" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/sheep-health.md" target="_blank" rel="noopener"><span class="role">健康担当 ひつじ</span><span class="desc">睡眠の採用値判定・回復優先・健康スコア</span><span class="path">canonical/agents/sheep-health.md</span></a>
+    <a class="member" style="--c:#a78bfa" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/bird-diary.md" target="_blank" rel="noopener"><span class="role">日記担当 とり</span><span class="desc">夜の日次まとめ・スコア推移・捏造禁止</span><span class="path">canonical/agents/bird-diary.md</span></a>
+    <a class="member" style="--c:#fb923c" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/tiger-training.md" target="_blank" rel="noopener"><span class="role">筋肉担当 とら</span><span class="desc">漸進的過負荷・フォームと記録</span><span class="path">canonical/agents/tiger-training.md</span></a>
+    <a class="member" style="--c:#38bdf8" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/mouse-assets.md" target="_blank" rel="noopener"><span class="role">資産担当 ねずみ（妹）</span><span class="desc">固定費の漏れ止め・月次決算・遊び金と本気金の分離</span><span class="path">canonical/agents/mouse-assets.md</span></a>
+    <a class="member" style="--c:#4ade80" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/snake-environment.md" target="_blank" rel="noopener"><span class="role">環境担当 へび</span><span class="desc">室内環境の記録・欠落は補間しない・換気提案</span><span class="path">canonical/agents/snake-environment.md</span></a>
+    <a class="member" style="--c:#fbbf24" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agents/monkey-research.md" target="_blank" rel="noopener"><span class="role">調査担当 さる</span><span class="desc">出典と鮮度の確認・仕組みだけ吸収</span><span class="path">canonical/agents/monkey-research.md</span></a>
+    <a class="member" style="--c:#818cf8" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/agent-template.md" target="_blank" rel="noopener"><span class="role">共通テンプレート</span><span class="desc">全担当共通の型（役割・考え方・個性・活動タイミング等）</span><span class="path">canonical/agent-template.md</span></a>
+    <a class="member" style="--c:#facc15" href="https://github.com/yukikaze-no/happiness-admin-field/blob/main/canonical/memory-keeper-logic.md" target="_blank" rel="noopener"><span class="role">記憶屋ロジック</span><span class="desc">矛盾・重複の判定基準と月1点検の手順</span><span class="path">canonical/memory-keeper-logic.md</span></a>
+  </div>
+</section>
 
 <footer>
   <div class="entrance">
