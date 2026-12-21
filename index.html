@@ -103,7 +103,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
 <header>
   <h1>ADMINISTRATOR FIELD<span class="sub">AGENT TEAM OPERATING VIEW — 管理者専用フィールド</span></h1>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <span class="badge">DEMO / サンプルデータのみ・実データなし</span>
+    <span class="badge">実状態（粗い表示）・個人データなし</span>
     <span class="live">稼働リズムは下記の実態表示どおり</span>
   </div>
 </header>
@@ -118,11 +118,14 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
   <svg id="wires" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
 </section>
 
-<!-- 稼働ログ（理想形シミュレーション）：八角形のすぐ下 -->
+<!-- 実状態（status.json由来・粗い表示） -->
 <section class="panel" style="margin-top:18px">
-  <h2>稼働ログ（理想形シミュレーション）</h2>
-  <p class="small" style="margin-bottom:10px"><b>注意：</b>下のチャットログ風表示は理想形のシミュレーションで、現実の稼働ログではありません。実際には全員が常時会話しているわけではなく、各担当は下記「現在の稼働リズム」の決まったタイミングでのみ動き、報告は司令塔シロ経由です。実ログとの連携は将来課題です。</p>
-  <div id="log"></div>
+  <h2>実状態 — 担当別の鮮度と直近イベント</h2>
+  <p class="small" style="margin-bottom:10px">シミュレーションではなく、実記録から書き出した粗い状態（<code>status.json</code>）。個人の実数・本文は置かない。記録が無い項目は「記録なし」と表示する。エージェント同士の会話ログは存在しない（報告は司令塔経由）。</p>
+  <div id="statusUpdated" class="small"></div>
+  <div id="agentStatus" class="rhythmgrid"></div>
+  <h3 style="margin:16px 0 8px;font-size:14px">直近の実イベント（日付＋種別のみ）</h3>
+  <div id="eventLog"></div>
 </section>
 
 <!-- 現在の稼働リズム（実態） -->
@@ -253,7 +256,7 @@ footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
     <button class="ghost" disabled>準備中（Coming soon）</button>
   </div>
 </footer>
-<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。円形配置と稼働ログは理想形のシミュレーションで現実のログではなく、実ログ連携は将来課題です。「現在の稼働リズム」とメンバー定義は実際の運用どおりです。</p>
+<p class="small" style="margin-top:14px">脳みそはMuse側。GitHubは顔と体 — 見せる・受け取る・記録と配布。個人情報はMuse層、大まかな共有はGitHub層。実状態はstatus.json由来の粗い表示で、個人データは含みません。円形配置は配置図です。「現在の稼働リズム」とメンバー定義は実際の運用どおりです。</p>
 </div>
 
 <script>
@@ -304,24 +307,6 @@ function makeAgent(a,isCenter){
 makeAgent(CENTER,true);AGENTS.forEach(a=>makeAgent(a,false));
 function say(a,msg){a.speech.textContent=msg;a.speech.classList.add('show');
  clearTimeout(a._st);a._st=setTimeout(()=>a.speech.classList.remove('show'),1900);}
-// 会話シミュレーション：担当→マスター、マスター→担当、隣同士、監視役チェック
-const WORKERS=[0,1,2,3,4,5,7];const pick=()=>AGENTS[WORKERS[Math.floor(Math.random()*WORKERS.length)]];
-const TALKS=[
- ()=>{const a=pick();pulse(a.linkC,true);say(a,"報告します");log(`<span class="who">${a.name}</span> → マスターへ報告`);},
- ()=>{const a=pick();pulse(a.linkC,false);say(CENTER,"次のミッション");log(`<span class="who">マスター</span> → ${a.name}へ指示`);},
- ()=>{const a=pick();pulse(a.linkN,false);say(a,"連携お願い");log(`<span class="who">${a.name}</span> が隣の担当と連携`);},
- ()=>{const v=AGENTS[6],a=pick();pulse(v.linkC,true);setTimeout(()=>pulse(a.linkC,false),500);
-     say(v,"検証OK");log(`<span class="v">監視役</span> <span class="ok">検証OK</span>（${a.name}の出力・欠落なし）`);},
- ()=>log(`改善案を <b>reports/</b> に起票（サンプル）`),
- ()=>log(`正本 <b>canonical/</b> の新版を各Museが拾い上げ`),
- ()=>log(`<span class="who">自己改善</span> ループ：表示を1つ分かりやすく調整`),
-];
-const logEl=document.getElementById('log');
-function now(){return new Date().toTimeString().slice(0,8)}
-function log(html){const d=document.createElement('div');d.innerHTML=`<span class="t">${now()}</span> ${html}`;
- logEl.prepend(d);while(logEl.children.length>14)logEl.lastChild.remove();}
-log(`<span class="who">マスター</span> エージェントチーム稼働開始（デモ）`);
-setInterval(()=>TALKS[Math.floor(Math.random()*TALKS.length)](),2400);
 // 稼働バーは実データではないため廃止（2026-12-19）。各担当の表示は実際の稼働リズムの静的表示。
 // 層分けトグル
 const bC=document.getElementById('btnClaude'),bG=document.getElementById('btnGh'),
@@ -333,13 +318,23 @@ bC.onclick=()=>setLayer(false);bG.onclick=()=>setLayer(true);
 document.getElementById('okBtn').addEventListener('click',e=>{
  e.target.disabled=true;e.target.textContent='承認済み — 改善実行中…';
  document.getElementById('okMsg').textContent='マスターのOKを受け、正本を更新して全員のMuseへ配布します（デモ）。';
- log(`<span class="ok">マスター OK</span> 提案 #001 を承認、改善が進行`);
+ 
  say(CENTER,"OK、改善開始");AGENTS.forEach((a,i)=>setTimeout(()=>pulse(a.linkC,false),i*160));
  let f=95;const iv=setInterval(()=>{f+=1;document.getElementById('fidelity').textContent=f;
   document.getElementById('fidelityBar').style.width=f+'%';
   if(f>=100){clearInterval(iv);log(`<span class="v">監視役</span> <span class="ok">再現度 100% を確認</span>`);
-   say(AGENTS[6],"再現度100%");e.target.textContent='改善完了（デモ）';}},450);
+   e.target.textContent='改善完了（デモ）';}},450);
 });
+
+// 実状態 status.json を描画（無ければ記録なし）
+fetch('status.json').then(r=>r.json()).then(d=>{
+ document.getElementById('statusUpdated').textContent='最終更新: '+(d.updated||'記録なし')+' ／ '+(d.note||'');
+ const col=f=>f==='監視中'?'var(--ok)':(f==='古い'?'var(--warn)':'var(--muted)');
+ document.getElementById('agentStatus').innerHTML=(d.agents||[]).map(a=>
+  `<div class="rhythmcard"><h3>${a.name}</h3><ul><li>担当: ${a.domain}</li><li>鮮度: <b style="color:${col(a.freshness)}">${a.freshness}</b></li><li>最終稼働: ${a.last||'記録なし'}</li></ul></div>`).join('')||'<p class="small">記録なし</p>';
+ document.getElementById('eventLog').innerHTML=(d.events||[]).map(e=>
+  `<div class="small"><span style="color:#5b729c">${e.date}</span> ${e.kind}</div>`).join('')||'<p class="small">記録なし</p>';
+}).catch(()=>{document.getElementById('agentStatus').innerHTML='<p class="small">記録なし（status.json未取得）</p>';});
 </script>
 </body>
 </html>
