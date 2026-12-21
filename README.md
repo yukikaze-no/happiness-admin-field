@@ -57,5 +57,5 @@ Muse の Space から他の人の Space へソースコードで移植しても�
 ## フォルダ
 
 - `index.html` — 管理者フィールドのデモ画面（GitHub Pages）
-- `canonical/` — 正本置き場の骨格
+- `canonical/` — 正本置き場の骨格（エージェント定義は `canonical/agents/`、客員検証枠（外部モデル・Gemini）は [`canonical/agents/guest-verifier.md`](canonical/agents/guest-verifier.md)）
 - `reports/` — 改善レポート置き場
