@@ -15,3 +15,9 @@
 - 食事レポートの型（表示仕様・判定ルール）
 - トレーニングメニューの型
 - 日記・健康・在庫など各ドメインの型
+
+## エージェント定義（agents/）
+
+- [司令塔シロ](agents/commander-shiro.md) / [検証いぬ](agents/dog-verifier.md) / [食事うさぎ](agents/rabbit-meals.md) / [健康ひつじ](agents/sheep-health.md) / [日記とり](agents/bird-diary.md) / [筋肉とら](agents/tiger-training.md) / [資産ねずみ](agents/mouse-assets.md) / [環境へび](agents/snake-environment.md) / [調査さる](agents/monkey-research.md)
+- [客員検証（外部モデル枠）](agents/guest-verifier.md) — 常駐ではなく検証いぬの外部相棒。最初の外部モデルはGemini（無料枠）。送るのは伏せ字・要約のみ、APIキーと個人情報は正本に置かない。
+- [共通テンプレート](agent-template.md) / [記憶屋ロジック](memory-keeper-logic.md)
